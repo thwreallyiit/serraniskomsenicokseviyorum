@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zarif Küçük Manolyam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff5f8 0%, #fce4ec 50%, #f3e5f5 100%);
+      font-family: 'Quicksand', sans-serif;
+      color: #4a2545;
+      padding: 32px 16px 80px;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      color: #ad1457;
+      margin-bottom: 24px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .photo-card {
+      background: #fff;
+      padding: 10px 10px 18px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(173, 20, 87, 0.12);
+      transition: transform 0.3s ease;
+    }
+    .photo-card:hover {
+      transform: translateY(-6px) rotate(1deg);
+    }
+    .photo-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+    .letter-box {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 2px solid #f8bbd0;
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 15px 35px rgba(173, 20, 87, 0.14);
+      margin-bottom: 28px;
+    }
+    .apology-text {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: #5c2b56;
+      font-weight: 700;
+      margin-bottom: 28px;
+    }
+    .question {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      color: #c2185b;
+      margin-bottom: 28px;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      min-height: 90px;
+      position: relative;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+    #yesBtn {
+      background: linear-gradient(135deg, #ec407a, #d81b60);
+      color: #fff;
+      z-index: 10;
+    }
+    #yesBtn:hover {
+      filter: brightness(1.08);
+    }
+    #noBtn {
+      background: #e0e0e0;
+      color: #555;
+      z-index: 20;
+    }
+    #finalScreen {
+      display: none;
+      margin-top: 24px;
+      padding: 28px 20px;
+      background: linear-gradient(135deg, #ff80ab, #f50057);
+      color: #fff;
+      border-radius: 20px;
+      font-size: 1.25rem;
+      line-height: 1.75;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(245, 0, 87, 0.35);
+      animation: popIn 0.5s ease forwards;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 4s linear forwards;
+      pointer-events: none;
+      z-index: 999;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-105vh) scale(1.4); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Zarif Küçük Manolyam 🌸</h1>
+
+    <div class="gallery">
+      <div class="photo-card"><img src="foto1.jpg" alt="Anı 1"></div>
+      <div class="photo-card"><img src="foto2.jpg" alt="Anı 2"></div>
+      <div class="photo-card"><img src="foto3.jpg" alt="Anı 3"></div>
+      <div class="photo-card"><img src="foto4.jpg" alt="Anı 4"></div>
+      <div class="photo-card"><img src="foto5.jpg" alt="Anı 5"></div>
+    </div>
+
+    <div class="letter-box" id="mainBox">
+      <p class="apology-text">
+        seni çok seviyorum kalbimin sesi gönlümün çiçeği seni kırdığım ve üzdüğüm için çok pişmanım seni gerçekten çoooookkk seviyorum zarif küçük manolyam hayatımın neşe kaynağı mutluluğum iyiki varsın
+      </p>
+
+      <h2 class="question" id="questionText">beni affeder misin vakvakkız</h2>
+
+      <div class="btn-group" id="btnGroup">
+        <button id="yesBtn">Evet</button>
+        <button id="noBtn">Hayır</button>
+      </div>
+
+      <div id="finalScreen">
+        seni çok mu çok çok çok çok çok çok çok seviyorummm güzelimmm bu yaptığım senin için bir hiç daha güzel şeylerle karşına geliceğim hayatımın aşkı sevdalım
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const finalScreen = document.getElementById('finalScreen');
+    const btnGroup = document.getElementById('btnGroup');
+    const questionText = document.getElementById('questionText');
+
+    let yesScale = 1;
+
+    function moveNoButton() {
+      noBtn.style.position = 'fixed';
+      const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+      const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+      const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+
+      yesScale += 0.22;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    yesBtn.addEventListener('click', () => {
+      btnGroup.style.display = 'none';
+      questionText.style.display = 'none';
+      noBtn.style.display = 'none';
+      finalScreen.style.display = 'block';
+      startHearts();
+    });
+
+    function startHearts() {
+      const emojis = ['❤️', '🌸', '🦆', '💖', '✨'];
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4500);
+      }, 220);
+    }
+  </script>
+</body>
+</html>
